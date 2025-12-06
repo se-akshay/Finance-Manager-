@@ -1,26 +1,26 @@
-import { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AuthContext } from '../../context/AuthContext';
+import { useState, useContext } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
 
 const LoginForm = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  
+
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     try {
       await login(email, password);
-      navigate('/dashboard');
+      navigate("/dashboard");
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      setError(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -29,37 +29,53 @@ const LoginForm = () => {
   return (
     <div style={styles.container}>
       <form onSubmit={handleSubmit} style={styles.form}>
-        <h2 style={styles.title}>Login</h2>
-        
+        <h2 style={styles.title}>Welcome back</h2>
+        <p style={styles.subtitle}>Sign in to your account to continue</p>
+
         {error && <div style={styles.error}>{error}</div>}
-        
+
         <div style={styles.formGroup}>
           <label style={styles.label}>Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={styles.input}
-            placeholder="Enter your email"
-          />
+          <div style={styles.inputWrapper}>
+            <span style={styles.inputIcon}>📧</span>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              style={styles.input}
+              placeholder="you@example.com"
+            />
+          </div>
         </div>
 
         <div style={styles.formGroup}>
           <label style={styles.label}>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={styles.input}
-            placeholder="Enter your password"
-          />
+          <div style={styles.inputWrapper}>
+            <span style={styles.inputIcon}>🔒</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              style={styles.input}
+              placeholder="••••••••"
+            />
+          </div>
         </div>
 
         <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? 'Logging in...' : 'Login'}
+          {loading ? "Signing in..." : "Sign In"} →
         </button>
+
+        <div style={styles.footer}>
+          <p style={styles.footerText}>
+            Don't have an account?{" "}
+            <Link to="/register" style={styles.link}>
+              Create one
+            </Link>
+          </p>
+        </div>
       </form>
     </div>
   );
@@ -67,61 +83,102 @@ const LoginForm = () => {
 
 const styles = {
   container: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: 'calc(100vh - 80px)',
-    padding: '2rem',
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
+    maxWidth: "450px",
   },
   form: {
-    backgroundColor: '#fff',
-    padding: '2rem',
-    borderRadius: '8px',
-    boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
-    width: '100%',
-    maxWidth: '400px',
+    backgroundColor: "#fff",
+    padding: "3rem",
+    borderRadius: "16px",
+    boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
+    width: "100%",
   },
   title: {
-    textAlign: 'center',
-    marginBottom: '1.5rem',
-    color: '#2c3e50',
+    fontSize: "28px",
+    fontWeight: "700",
+    marginBottom: "0.5rem",
+    color: "#1a1a2e",
+    textAlign: "left",
+  },
+  subtitle: {
+    fontSize: "15px",
+    color: "#6b7280",
+    marginBottom: "2rem",
+    textAlign: "left",
   },
   formGroup: {
-    marginBottom: '1rem',
+    marginBottom: "1.5rem",
   },
   label: {
-    display: 'block',
-    marginBottom: '0.5rem',
-    color: '#34495e',
-    fontWeight: '500',
+    display: "block",
+    marginBottom: "0.5rem",
+    color: "#1a1a2e",
+    fontWeight: "600",
+    fontSize: "14px",
+  },
+  inputWrapper: {
+    position: "relative",
+    display: "flex",
+    alignItems: "center",
+  },
+  inputIcon: {
+    position: "absolute",
+    left: "1rem",
+    fontSize: "18px",
+    opacity: 0.5,
   },
   input: {
-    width: '100%',
-    padding: '0.75rem',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    boxSizing: 'border-box',
+    width: "100%",
+    padding: "0.875rem 1rem 0.875rem 3rem",
+    border: "1px solid #e5e7eb",
+    borderRadius: "8px",
+    fontSize: "15px",
+    boxSizing: "border-box",
+    backgroundColor: "#f9fafb",
+    transition: "all 0.2s",
+    outline: "none",
   },
   button: {
-    width: '100%',
-    padding: '0.75rem',
-    backgroundColor: '#3498db',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    fontWeight: '500',
-    cursor: 'pointer',
-    marginTop: '1rem',
+    width: "100%",
+    padding: "0.875rem",
+    backgroundColor: "#1e3c72",
+    color: "#fff",
+    border: "none",
+    borderRadius: "8px",
+    fontSize: "16px",
+    fontWeight: "600",
+    cursor: "pointer",
+    marginTop: "1rem",
+    transition: "all 0.2s",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "0.5rem",
   },
   error: {
-    backgroundColor: '#e74c3c',
-    color: '#fff',
-    padding: '0.75rem',
-    borderRadius: '4px',
-    marginBottom: '1rem',
-    textAlign: 'center',
+    backgroundColor: "#fee2e2",
+    color: "#dc2626",
+    padding: "0.75rem",
+    borderRadius: "8px",
+    marginBottom: "1rem",
+    fontSize: "14px",
+    border: "1px solid #fecaca",
+  },
+  footer: {
+    marginTop: "1.5rem",
+    textAlign: "center",
+  },
+  footerText: {
+    color: "#6b7280",
+    fontSize: "14px",
+  },
+  link: {
+    color: "#1e3c72",
+    textDecoration: "none",
+    fontWeight: "600",
   },
 };
 

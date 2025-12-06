@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import API from '../../utils/api';
+import { useState } from "react";
 
 const AiInsights = ({ analysis, onGenerate }) => {
   const [loading, setLoading] = useState(false);
@@ -11,59 +10,52 @@ const AiInsights = ({ analysis, onGenerate }) => {
   };
 
   return (
-    <div className="card">
-      <h2>AI Financial Insights</h2>
-      
+    <div style={styles.card}>
+      <div style={styles.header}>
+        <div style={styles.titleSection}>
+          <span style={styles.icon}>✨</span>
+          <h2 style={styles.title}>AI Insights</h2>
+        </div>
+        <button
+          onClick={handleGenerate}
+          disabled={loading}
+          style={styles.refreshBtn}
+        >
+          🔄 {loading ? "Loading..." : "Refresh"}
+        </button>
+      </div>
+
       {!analysis ? (
         <div style={styles.noData}>
-          <p>No AI analysis available for this month</p>
-          <button onClick={handleGenerate} disabled={loading} style={styles.button}>
-            {loading ? 'Generating...' : 'Generate AI Analysis'}
+          <div style={styles.sparkleIcon}>✨</div>
+          <p style={styles.noDataText}>
+            Get personalized insights about your spending patterns
+          </p>
+          <button
+            onClick={handleGenerate}
+            disabled={loading}
+            style={styles.generateBtn}
+          >
+            <span>✨</span>
+            <span>{loading ? "Generating..." : "Generate Insights"}</span>
           </button>
         </div>
       ) : (
-        <div>
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>Summary</h3>
-            <p>{analysis.summary}</p>
+        <div style={styles.content}>
+          <div style={styles.insightSection}>
+            <p style={styles.insightText}>{analysis.summary}</p>
           </div>
 
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>Top Spending Categories</h3>
-            <ul style={styles.list}>
-              {analysis.topCategories?.slice(0, 3).map((cat, index) => (
-                <li key={index}>
-                  <strong>{cat.category}</strong>: ${cat.amount?.toFixed(2)} ({cat.percentage}%)
-                </li>
+          {analysis.savingTips && analysis.savingTips.length > 0 && (
+            <div style={styles.tipsList}>
+              {analysis.savingTips.slice(0, 3).map((tip, index) => (
+                <div key={index} style={styles.tipItem}>
+                  <span style={styles.tipBullet}>💡</span>
+                  <span style={styles.tipText}>{tip}</span>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>Areas to Improve</h3>
-            <ul style={styles.list}>
-              {analysis.areasToImprove?.map((area, index) => (
-                <li key={index}>{area}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>Saving Tips</h3>
-            <ul style={styles.list}>
-              {analysis.savingTips?.map((tip, index) => (
-                <li key={index}>{tip}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div style={styles.goalBox}>
-            <strong>Suggested Monthly Saving Goal:</strong> ${analysis.suggestedMonthlySavingGoal || 0}
-          </div>
-
-          <button onClick={handleGenerate} disabled={loading} style={styles.refreshButton}>
-            {loading ? 'Regenerating...' : 'Regenerate Analysis'}
-          </button>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -71,55 +63,105 @@ const AiInsights = ({ analysis, onGenerate }) => {
 };
 
 const styles = {
+  card: {
+    backgroundColor: "#fff",
+    padding: "1.5rem",
+    borderRadius: "12px",
+    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+  },
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "1.5rem",
+  },
+  titleSection: {
+    display: "flex",
+    alignItems: "center",
+    gap: "0.5rem",
+  },
+  icon: {
+    fontSize: "20px",
+  },
+  title: {
+    fontSize: "18px",
+    fontWeight: "700",
+    color: "#1a1a2e",
+    margin: 0,
+  },
+  refreshBtn: {
+    padding: "0.5rem 0.75rem",
+    backgroundColor: "transparent",
+    border: "1px solid #e5e7eb",
+    borderRadius: "6px",
+    fontSize: "13px",
+    color: "#6b7280",
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    gap: "0.25rem",
+  },
   noData: {
-    textAlign: 'center',
-    padding: '2rem',
-    color: '#7f8c8d',
+    textAlign: "center",
+    padding: "2rem 1rem",
   },
-  section: {
-    marginBottom: '1.5rem',
+  sparkleIcon: {
+    fontSize: "48px",
+    marginBottom: "1rem",
   },
-  sectionTitle: {
-    color: '#2c3e50',
-    fontSize: '1.1rem',
-    marginBottom: '0.75rem',
-    borderBottom: '2px solid #3498db',
-    paddingBottom: '0.5rem',
+  noDataText: {
+    color: "#6b7280",
+    marginBottom: "1.5rem",
+    fontSize: "14px",
   },
-  list: {
-    listStylePosition: 'inside',
-    color: '#34495e',
-    lineHeight: '1.8',
+  generateBtn: {
+    padding: "0.75rem 1.5rem",
+    backgroundColor: "#10b981",
+    color: "#fff",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontSize: "14px",
+    fontWeight: "600",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.5rem",
   },
-  goalBox: {
-    backgroundColor: '#2ecc71',
-    color: '#fff',
-    padding: '1rem',
-    borderRadius: '4px',
-    textAlign: 'center',
-    fontSize: '1.1rem',
-    marginTop: '1rem',
+  content: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "1rem",
   },
-  button: {
-    marginTop: '1rem',
-    padding: '0.75rem 1.5rem',
-    backgroundColor: '#3498db',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    cursor: 'pointer',
-    fontSize: '1rem',
-    fontWeight: '500',
+  insightSection: {
+    padding: "1rem",
+    backgroundColor: "#f9fafb",
+    borderRadius: "8px",
+    borderLeft: "3px solid #10b981",
   },
-  refreshButton: {
-    marginTop: '1rem',
-    padding: '0.5rem 1rem',
-    backgroundColor: '#95a5a6',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    cursor: 'pointer',
-    fontSize: '0.9rem',
+  insightText: {
+    fontSize: "14px",
+    color: "#1a1a2e",
+    lineHeight: "1.6",
+    margin: 0,
+  },
+  tipsList: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.75rem",
+  },
+  tipItem: {
+    display: "flex",
+    gap: "0.75rem",
+    alignItems: "flex-start",
+  },
+  tipBullet: {
+    fontSize: "16px",
+    flexShrink: 0,
+  },
+  tipText: {
+    fontSize: "13px",
+    color: "#6b7280",
+    lineHeight: "1.5",
   },
 };
 

@@ -1,21 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 const BudgetForm = ({ onSave, existingBudget }) => {
   const [formData, setFormData] = useState({
     month: new Date().getMonth() + 1,
     year: new Date().getFullYear(),
-    totalBudget: '',
+    totalBudget: "",
     alertThreshold: 80,
     categoryBudgets: {
-      Food: '',
-      Rent: '',
-      Transport: '',
-      Shopping: '',
-      Subscriptions: '',
-      Entertainment: '',
-      Healthcare: '',
-      Utilities: '',
-      Others: '',
+      Food: "",
+      Rent: "",
+      Transport: "",
+      Shopping: "",
+      Subscriptions: "",
+      Entertainment: "",
+      Healthcare: "",
+      Utilities: "",
+      Others: "",
     },
   });
 
@@ -46,23 +46,50 @@ const BudgetForm = ({ onSave, existingBudget }) => {
     });
   };
 
-  const categories = ['Food', 'Rent', 'Transport', 'Shopping', 'Subscriptions', 'Entertainment', 'Healthcare', 'Utilities', 'Others'];
+  const categories = [
+    "Food",
+    "Rent",
+    "Transport",
+    "Shopping",
+    "Subscriptions",
+    "Entertainment",
+    "Healthcare",
+    "Utilities",
+    "Others",
+  ];
 
   return (
-    <div className="card">
-      <h2>{existingBudget ? 'Update Budget' : 'Set Budget'}</h2>
+    <div style={styles.card}>
+      <div style={styles.cardHeader}>
+        <div style={styles.iconWrapper}>
+          <span style={styles.editIcon}>✏️</span>
+        </div>
+        <div>
+          <h2 style={styles.cardTitle}>
+            {existingBudget ? "Update Budget" : "Set Budget"}
+          </h2>
+          <p style={styles.cardSubtitle}>
+            Configure your monthly spending limits
+          </p>
+        </div>
+      </div>
+
       <form onSubmit={handleSubmit}>
         <div style={styles.formRow}>
           <div style={styles.formGroup}>
             <label style={styles.label}>Month</label>
             <select
               value={formData.month}
-              onChange={(e) => setFormData({ ...formData, month: parseInt(e.target.value) })}
+              onChange={(e) =>
+                setFormData({ ...formData, month: parseInt(e.target.value) })
+              }
               style={styles.input}
             >
               {[...Array(12)].map((_, i) => (
                 <option key={i + 1} value={i + 1}>
-                  {new Date(2000, i, 1).toLocaleString('default', { month: 'long' })}
+                  {new Date(2000, i, 1).toLocaleString("default", {
+                    month: "long",
+                  })}
                 </option>
               ))}
             </select>
@@ -73,7 +100,9 @@ const BudgetForm = ({ onSave, existingBudget }) => {
             <input
               type="number"
               value={formData.year}
-              onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value) })}
+              onChange={(e) =>
+                setFormData({ ...formData, year: parseInt(e.target.value) })
+              }
               style={styles.input}
             />
           </div>
@@ -81,42 +110,51 @@ const BudgetForm = ({ onSave, existingBudget }) => {
 
         <div style={styles.formRow}>
           <div style={styles.formGroup}>
-            <label style={styles.label}>Total Monthly Budget ($)</label>
+            <label style={styles.label}>💵 Total Monthly Budget</label>
             <input
               type="number"
               step="0.01"
               value={formData.totalBudget}
-              onChange={(e) => setFormData({ ...formData, totalBudget: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, totalBudget: e.target.value })
+              }
               required
               style={styles.input}
-              placeholder="0.00"
+              placeholder="Enter amount"
             />
           </div>
 
           <div style={styles.formGroup}>
-            <label style={styles.label}>Alert Threshold (%)</label>
+            <label style={styles.label}>⚠️ Alert Threshold (%)</label>
             <input
               type="number"
               min="0"
               max="100"
               value={formData.alertThreshold}
-              onChange={(e) => setFormData({ ...formData, alertThreshold: parseInt(e.target.value) })}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  alertThreshold: parseInt(e.target.value),
+                })
+              }
               style={styles.input}
+              placeholder="80"
             />
           </div>
         </div>
 
-        <h3 style={styles.subtitle}>Category Budgets (Optional)</h3>
+        <div style={styles.divider}></div>
+        <h3 style={styles.sectionTitle}>Category Budgets (Optional)</h3>
         <div style={styles.categoryGrid}>
           {categories.map((category) => (
-            <div key={category} style={styles.formGroup}>
-              <label style={styles.label}>{category}</label>
+            <div key={category} style={styles.categoryCard}>
+              <label style={styles.categoryLabel}>{category}</label>
               <input
                 type="number"
                 step="0.01"
                 value={formData.categoryBudgets[category]}
                 onChange={(e) => handleCategoryChange(category, e.target.value)}
-                style={styles.input}
+                style={styles.categoryInput}
                 placeholder="0.00"
               />
             </div>
@@ -124,7 +162,7 @@ const BudgetForm = ({ onSave, existingBudget }) => {
         </div>
 
         <button type="submit" style={styles.button}>
-          {existingBudget ? 'Update Budget' : 'Save Budget'}
+          {existingBudget ? "✓ Update Budget" : "✓ Save Budget"}
         </button>
       </form>
     </div>
@@ -132,51 +170,133 @@ const BudgetForm = ({ onSave, existingBudget }) => {
 };
 
 const styles = {
+  card: {
+    background: "white",
+    borderRadius: "16px",
+    padding: "1.75rem",
+    boxShadow: "0 4px 12px rgba(30, 60, 114, 0.08)",
+    border: "1px solid #e2e8f0",
+  },
+  cardHeader: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "1rem",
+    marginBottom: "1.5rem",
+  },
+  iconWrapper: {
+    width: "48px",
+    height: "48px",
+    borderRadius: "12px",
+    background: "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  editIcon: {
+    fontSize: "1.5rem",
+    filter: "brightness(0) invert(1)",
+  },
+  cardTitle: {
+    fontSize: "1.15rem",
+    fontWeight: "700",
+    color: "#1e293b",
+    margin: "0 0 0.25rem 0",
+  },
+  cardSubtitle: {
+    fontSize: "0.85rem",
+    color: "#64748b",
+    margin: 0,
+  },
   formRow: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '1rem',
-    marginBottom: '1rem',
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "1rem",
+    marginBottom: "1.25rem",
   },
   formGroup: {
-    display: 'flex',
-    flexDirection: 'column',
+    display: "flex",
+    flexDirection: "column",
   },
   label: {
-    marginBottom: '0.5rem',
-    color: '#34495e',
-    fontWeight: '500',
+    marginBottom: "0.5rem",
+    color: "#475569",
+    fontWeight: "600",
+    fontSize: "0.9rem",
   },
   input: {
-    padding: '0.75rem',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '1rem',
+    padding: "0.75rem 1rem",
+    border: "2px solid #e2e8f0",
+    borderRadius: "10px",
+    fontSize: "0.95rem",
+    outline: "none",
+    background: "white",
+    color: "#475569",
+    fontWeight: "500",
+    transition: "all 0.2s",
+  },
+  divider: {
+    height: "1px",
+    background: "linear-gradient(90deg, transparent, #e2e8f0, transparent)",
+    margin: "1.5rem 0",
+  },
+  sectionTitle: {
+    fontSize: "1.1rem",
+    fontWeight: "700",
+    color: "#1e293b",
+    marginBottom: "1rem",
   },
   subtitle: {
-    color: '#2c3e50',
-    marginTop: '1.5rem',
-    marginBottom: '1rem',
-    borderBottom: '2px solid #3498db',
-    paddingBottom: '0.5rem',
+    color: "#2c3e50",
+    marginTop: "1.5rem",
+    marginBottom: "1rem",
+    borderBottom: "2px solid #3498db",
+    paddingBottom: "0.5rem",
   },
   categoryGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: '1rem',
-    marginBottom: '1rem',
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: "1rem",
+    marginBottom: "1.5rem",
+  },
+  categoryCard: {
+    display: "flex",
+    flexDirection: "column",
+    padding: "1rem",
+    background: "#f8fafc",
+    borderRadius: "10px",
+    border: "1px solid #e2e8f0",
+  },
+  categoryLabel: {
+    marginBottom: "0.5rem",
+    color: "#1e293b",
+    fontWeight: "600",
+    fontSize: "0.85rem",
+  },
+  categoryInput: {
+    padding: "0.65rem 0.85rem",
+    border: "2px solid #e2e8f0",
+    borderRadius: "8px",
+    fontSize: "0.9rem",
+    outline: "none",
+    background: "white",
+    color: "#475569",
+    fontWeight: "500",
+    transition: "all 0.2s",
   },
   button: {
-    width: '100%',
-    padding: '0.75rem',
-    backgroundColor: '#3498db',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    fontWeight: '500',
-    cursor: 'pointer',
-    marginTop: '1rem',
+    width: "100%",
+    padding: "0.85rem 1.5rem",
+    background: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
+    color: "#fff",
+    border: "none",
+    borderRadius: "10px",
+    fontSize: "0.95rem",
+    fontWeight: "600",
+    cursor: "pointer",
+    marginTop: "1rem",
+    transition: "all 0.3s",
+    boxShadow: "0 2px 8px rgba(30, 60, 114, 0.25)",
   },
 };
 

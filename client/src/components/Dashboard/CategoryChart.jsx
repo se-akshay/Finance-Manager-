@@ -1,13 +1,18 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Legend,
+  Tooltip,
+} from "recharts";
 
 const CategoryChart = ({ categoryTotals }) => {
   if (!categoryTotals || Object.keys(categoryTotals).length === 0) {
     return (
-      <div className="card">
-        <h2>Spending by Category</h2>
-        <p style={{ textAlign: 'center', color: '#7f8c8d', marginTop: '2rem' }}>
-          No data available
-        </p>
+      <div style={styles.card}>
+        <h2 style={styles.title}>Spending by Category</h2>
+        <p style={styles.noData}>No data available</p>
       </div>
     );
   }
@@ -17,33 +22,108 @@ const CategoryChart = ({ categoryTotals }) => {
     value: parseFloat(value.toFixed(2)),
   }));
 
-  const COLORS = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e', '#95a5a6'];
+  const COLORS = [
+    "#1e3c72",
+    "#2ecc71",
+    "#f39c12",
+    "#e74c3c",
+    "#9b59b6",
+    "#3498db",
+    "#e67e22",
+    "#1abc9c",
+  ];
+
+  const categoryIcons = {
+    "Rent & Housing": "🏠",
+    "Food & Dining": "🍔",
+    Utilities: "💡",
+    Shopping: "🛍️",
+    Subscriptions: "📱",
+    Transport: "🚗",
+    Healthcare: "❤️",
+    Entertainment: "🎬",
+  };
 
   return (
-    <div className="card">
-      <h2>Spending by Category</h2>
-      <ResponsiveContainer width="100%" height={300}>
+    <div style={styles.card}>
+      <h2 style={styles.title}>Spending by Category</h2>
+      <ResponsiveContainer width="100%" height={250}>
         <PieChart>
           <Pie
             data={data}
             cx="50%"
             cy="50%"
-            labelLine={false}
-            label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-            outerRadius={80}
+            innerRadius={60}
+            outerRadius={90}
             fill="#8884d8"
+            paddingAngle={2}
             dataKey="value"
           >
             {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              <Cell
+                key={`cell-${index}`}
+                fill={COLORS[index % COLORS.length]}
+              />
             ))}
           </Pie>
           <Tooltip formatter={(value) => `$${value}`} />
-          <Legend />
         </PieChart>
       </ResponsiveContainer>
+      <div style={styles.legend}>
+        {data.slice(0, 8).map((entry, index) => (
+          <div key={index} style={styles.legendItem}>
+            <div
+              style={{
+                ...styles.legendColor,
+                backgroundColor: COLORS[index % COLORS.length],
+              }}
+            ></div>
+            <span style={styles.legendText}>{entry.name}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
+};
+
+const styles = {
+  card: {
+    backgroundColor: "#fff",
+    padding: "1.5rem",
+    borderRadius: "12px",
+    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+  },
+  title: {
+    fontSize: "18px",
+    fontWeight: "700",
+    color: "#1a1a2e",
+    marginBottom: "1rem",
+  },
+  noData: {
+    textAlign: "center",
+    color: "#6b7280",
+    padding: "2rem",
+  },
+  legend: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, 1fr)",
+    gap: "0.75rem",
+    marginTop: "1rem",
+  },
+  legendItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: "0.5rem",
+  },
+  legendColor: {
+    width: "12px",
+    height: "12px",
+    borderRadius: "3px",
+  },
+  legendText: {
+    fontSize: "13px",
+    color: "#6b7280",
+  },
 };
 
 export default CategoryChart;
