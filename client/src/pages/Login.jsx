@@ -50,6 +50,7 @@ const styles = {
     display: "flex",
     minHeight: "100vh",
     width: "100%",
+    flexDirection: "row",
   },
   leftSection: {
     flex: 1,
@@ -58,20 +59,21 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: "4rem 3rem",
+    padding: "clamp(1.5rem, 4vw, 4rem) clamp(1.25rem, 3vw, 3rem)",
     color: "#fff",
   },
   heroContent: {
     maxWidth: "500px",
+    width: "100%",
   },
   logoContainer: {
     display: "flex",
     alignItems: "center",
-    marginBottom: "3rem",
+    marginBottom: "clamp(1.5rem, 4vw, 3rem)",
   },
   logo: {
-    width: "50px",
-    height: "50px",
+    width: "clamp(40px, 8vw, 50px)",
+    height: "clamp(40px, 8vw, 50px)",
     backgroundColor: "rgba(255, 255, 255, 0.2)",
     borderRadius: "12px",
     display: "flex",
@@ -80,40 +82,42 @@ const styles = {
     marginRight: "1rem",
   },
   logoIcon: {
-    fontSize: "24px",
+    fontSize: "clamp(20px, 4vw, 24px)",
   },
   brandName: {
-    fontSize: "28px",
+    fontSize: "clamp(20px, 4vw, 28px)",
     fontWeight: "600",
     margin: 0,
   },
   heroTitle: {
-    fontSize: "48px",
+    fontSize: "clamp(28px, 6vw, 48px)",
     fontWeight: "700",
     lineHeight: "1.2",
-    marginBottom: "1.5rem",
+    marginBottom: "clamp(1rem, 2vw, 1.5rem)",
     color: "#fff",
   },
   heroSubtitle: {
-    fontSize: "18px",
+    fontSize: "clamp(14px, 2.5vw, 18px)",
     lineHeight: "1.6",
     color: "rgba(255, 255, 255, 0.9)",
-    marginBottom: "4rem",
+    marginBottom: "clamp(2rem, 4vw, 4rem)",
   },
   statsContainer: {
     display: "flex",
-    gap: "3rem",
+    gap: "clamp(1.5rem, 4vw, 3rem)",
+    flexWrap: "wrap",
   },
   statItem: {
-    flex: 1,
+    flex: "1 1 auto",
+    minWidth: "80px",
   },
   statValue: {
-    fontSize: "32px",
+    fontSize: "clamp(24px, 5vw, 32px)",
     fontWeight: "700",
     marginBottom: "0.5rem",
   },
   statLabel: {
-    fontSize: "14px",
+    fontSize: "clamp(12px, 2vw, 14px)",
     color: "rgba(255, 255, 255, 0.8)",
   },
   rightSection: {
@@ -122,8 +126,17 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: "2rem",
+    padding: "clamp(1.5rem, 3vw, 2rem)",
   },
 };
+
+// Add media query for mobile
+if (typeof window !== "undefined" && window.innerWidth <= 768) {
+  styles.container.flexDirection = "column";
+  styles.leftSection.minHeight = "auto";
+  styles.leftSection.padding = "2rem 1.5rem";
+  styles.rightSection.padding = "1.5rem";
+  styles.statsContainer.justifyContent = "space-around";
+}
 
 export default Login;

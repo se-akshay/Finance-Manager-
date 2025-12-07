@@ -64,6 +64,7 @@ const styles = {
     display: "flex",
     minHeight: "100vh",
     width: "100%",
+    flexDirection: "row",
   },
   leftSection: {
     flex: 1,
@@ -72,20 +73,21 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: "4rem 3rem",
+    padding: "clamp(1.5rem, 4vw, 4rem) clamp(1.25rem, 3vw, 3rem)",
     color: "#fff",
   },
   heroContent: {
     maxWidth: "500px",
+    width: "100%",
   },
   logoContainer: {
     display: "flex",
     alignItems: "center",
-    marginBottom: "3rem",
+    marginBottom: "clamp(1.5rem, 4vw, 3rem)",
   },
   logo: {
-    width: "50px",
-    height: "50px",
+    width: "clamp(40px, 8vw, 50px)",
+    height: "clamp(40px, 8vw, 50px)",
     backgroundColor: "rgba(255, 255, 255, 0.2)",
     borderRadius: "12px",
     display: "flex",
@@ -94,46 +96,46 @@ const styles = {
     marginRight: "1rem",
   },
   logoIcon: {
-    fontSize: "24px",
+    fontSize: "clamp(20px, 4vw, 24px)",
   },
   brandName: {
-    fontSize: "28px",
+    fontSize: "clamp(20px, 4vw, 28px)",
     fontWeight: "600",
     margin: 0,
   },
   heroTitle: {
-    fontSize: "48px",
+    fontSize: "clamp(28px, 6vw, 48px)",
     fontWeight: "700",
     lineHeight: "1.2",
-    marginBottom: "3rem",
+    marginBottom: "clamp(1.5rem, 4vw, 3rem)",
     color: "#fff",
   },
   featuresList: {
-    marginBottom: "4rem",
+    marginBottom: "clamp(2rem, 4vw, 4rem)",
   },
   featureItem: {
     display: "flex",
     alignItems: "center",
-    marginBottom: "1.25rem",
+    marginBottom: "clamp(0.875rem, 2vw, 1.25rem)",
   },
   checkIcon: {
-    width: "24px",
-    height: "24px",
+    width: "clamp(20px, 4vw, 24px)",
+    height: "clamp(20px, 4vw, 24px)",
     backgroundColor: "rgba(46, 204, 113, 0.3)",
     borderRadius: "50%",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     marginRight: "1rem",
-    fontSize: "14px",
+    fontSize: "clamp(12px, 2vw, 14px)",
     fontWeight: "bold",
   },
   featureText: {
-    fontSize: "18px",
+    fontSize: "clamp(14px, 2.5vw, 18px)",
     color: "rgba(255, 255, 255, 0.95)",
   },
   footerText: {
-    fontSize: "14px",
+    fontSize: "clamp(12px, 2vw, 14px)",
     color: "rgba(255, 255, 255, 0.7)",
   },
   rightSection: {
@@ -142,8 +144,16 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: "2rem",
+    padding: "clamp(1.5rem, 3vw, 2rem)",
   },
 };
+
+// Add media query for mobile
+if (typeof window !== "undefined" && window.innerWidth <= 768) {
+  styles.container.flexDirection = "column";
+  styles.leftSection.minHeight = "auto";
+  styles.leftSection.padding = "2rem 1.5rem";
+  styles.rightSection.padding = "1.5rem";
+}
 
 export default Register;
