@@ -220,24 +220,24 @@ const styles = {
     marginBottom: "2rem",
   },
   welcomeTitle: {
-    fontSize: "32px",
+    fontSize: "clamp(24px, 5vw, 32px)",
     fontWeight: "700",
     color: "#1a1a2e",
     marginBottom: "0.5rem",
   },
   welcomeSubtitle: {
-    fontSize: "16px",
+    fontSize: "clamp(14px, 3vw, 16px)",
     color: "#6b7280",
   },
   statsGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
-    gap: "1.5rem",
+    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+    gap: "1rem",
     marginBottom: "2rem",
   },
   statCard: {
     backgroundColor: "#fff",
-    padding: "1.5rem",
+    padding: "1.25rem",
     borderRadius: "12px",
     boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
   },
@@ -280,7 +280,7 @@ const styles = {
   },
   chartsRow: {
     display: "grid",
-    gridTemplateColumns: "1fr 400px",
+    gridTemplateColumns: "1fr",
     gap: "1.5rem",
   },
   chartSection: {
@@ -302,7 +302,7 @@ const styles = {
   },
   twoColumnGrid: {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr",
+    gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
     gap: "1.5rem",
   },
   rightPanel: {

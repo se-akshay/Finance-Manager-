@@ -1,0 +1,45 @@
+/* Mobile Responsive Styles */
+
+@media screen and (max-width: 768px) {
+  /* Main content without sidebar padding on mobile */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Reduce font sizes on mobile */
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 4vw, 1.5rem) !important;
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 3vw, 1.25rem) !important;
+  }
+
+  /* Adjust input fields */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  /* Tablet styles */
+  body {
+    font-size: 15px;
+  }
+}
+
+/* Ensure touch targets are large enough on mobile */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a[href],
+  input,
+  select {
+    min-height: 44px;
+  }
+}

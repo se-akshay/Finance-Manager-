@@ -1,25 +1,35 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 const TransactionForm = ({ onAdd }) => {
   const [formData, setFormData] = useState({
-    date: new Date().toISOString().split('T')[0],
-    description: '',
-    amount: '',
-    category: 'Others',
-    type: 'expense',
+    date: new Date().toISOString().split("T")[0],
+    description: "",
+    amount: "",
+    category: "Others",
+    type: "expense",
   });
 
-  const categories = ['Food', 'Rent', 'Transport', 'Shopping', 'Subscriptions', 'Entertainment', 'Healthcare', 'Utilities', 'Others'];
+  const categories = [
+    "Food",
+    "Rent",
+    "Transport",
+    "Shopping",
+    "Subscriptions",
+    "Entertainment",
+    "Healthcare",
+    "Utilities",
+    "Others",
+  ];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     await onAdd(formData);
     setFormData({
-      date: new Date().toISOString().split('T')[0],
-      description: '',
-      amount: '',
-      category: 'Others',
-      type: 'expense',
+      date: new Date().toISOString().split("T")[0],
+      description: "",
+      amount: "",
+      category: "Others",
+      type: "expense",
     });
   };
 
@@ -33,7 +43,9 @@ const TransactionForm = ({ onAdd }) => {
             <input
               type="date"
               value={formData.date}
-              onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, date: e.target.value })
+              }
               required
               style={styles.input}
             />
@@ -43,7 +55,9 @@ const TransactionForm = ({ onAdd }) => {
             <label style={styles.label}>Type</label>
             <select
               value={formData.type}
-              onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, type: e.target.value })
+              }
               style={styles.input}
             >
               <option value="expense">Expense</option>
@@ -57,7 +71,9 @@ const TransactionForm = ({ onAdd }) => {
           <input
             type="text"
             value={formData.description}
-            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, description: e.target.value })
+            }
             required
             style={styles.input}
             placeholder="Enter description"
@@ -71,7 +87,9 @@ const TransactionForm = ({ onAdd }) => {
               type="number"
               step="0.01"
               value={formData.amount}
-              onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, amount: e.target.value })
+              }
               required
               style={styles.input}
               placeholder="0.00"
@@ -82,11 +100,15 @@ const TransactionForm = ({ onAdd }) => {
             <label style={styles.label}>Category</label>
             <select
               value={formData.category}
-              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, category: e.target.value })
+              }
               style={styles.input}
             >
               {categories.map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
               ))}
             </select>
           </div>
@@ -102,40 +124,43 @@ const TransactionForm = ({ onAdd }) => {
 
 const styles = {
   form: {
-    marginTop: '1rem',
+    marginTop: "1rem",
   },
   formRow: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '1rem',
-    marginBottom: '1rem',
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+    gap: "0.75rem",
+    marginBottom: "0.75rem",
   },
   formGroup: {
-    display: 'flex',
-    flexDirection: 'column',
+    display: "flex",
+    flexDirection: "column",
   },
   label: {
-    marginBottom: '0.5rem',
-    color: '#34495e',
-    fontWeight: '500',
+    marginBottom: "0.4rem",
+    color: "#34495e",
+    fontWeight: "500",
+    fontSize: "clamp(0.85rem, 2vw, 0.95rem)",
   },
   input: {
-    padding: '0.75rem',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '1rem',
+    padding: "0.7rem",
+    border: "1px solid #ddd",
+    borderRadius: "4px",
+    fontSize: "16px",
+    minHeight: "44px",
   },
   button: {
-    width: '100%',
-    padding: '0.75rem',
-    backgroundColor: '#3498db',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '1rem',
-    fontWeight: '500',
-    cursor: 'pointer',
-    marginTop: '1rem',
+    width: "100%",
+    padding: "0.85rem",
+    backgroundColor: "#3498db",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    fontSize: "clamp(0.9rem, 2vw, 1rem)",
+    fontWeight: "500",
+    cursor: "pointer",
+    marginTop: "0.75rem",
+    minHeight: "44px",
   },
 };
 

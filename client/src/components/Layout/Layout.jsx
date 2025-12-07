@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 
@@ -6,6 +6,20 @@ const Layout = ({ children }) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+      if (window.innerWidth > 768) {
+        setSidebarOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -16,8 +30,32 @@ const Layout = ({ children }) => {
 
   return (
     <div style={styles.container}>
+      {/* Mobile Menu Button */}
+      {isMobile && (
+        <button
+          style={styles.mobileMenuBtn}
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+        >
+          ☰
+        </button>
+      )}
+
+      {/* Overlay */}
+      {isMobile && sidebarOpen && (
+        <div style={styles.overlay} onClick={() => setSidebarOpen(false)} />
+      )}
+
       {/* Sidebar */}
-      <div style={styles.sidebar}>
+      <div
+        style={{
+          ...styles.sidebar,
+          ...(isMobile
+            ? {
+                transform: sidebarOpen ? "translateX(0)" : "translateX(-100%)",
+              }
+            : {}),
+        }}
+      >
         <div style={styles.logoContainer}>
           <div style={styles.logo}>
             <span style={styles.logoIcon}>📈</span>
@@ -31,6 +69,7 @@ const Layout = ({ children }) => {
             style={
               isActive("/dashboard") ? styles.navItemActive : styles.navItem
             }
+            onClick={() => isMobile && setSidebarOpen(false)}
           >
             <span style={styles.navIcon}>📊</span>
             <span>Dashboard</span>
@@ -40,6 +79,7 @@ const Layout = ({ children }) => {
             style={
               isActive("/transactions") ? styles.navItemActive : styles.navItem
             }
+            onClick={() => isMobile && setSidebarOpen(false)}
           >
             <span style={styles.navIcon}>💳</span>
             <span>Transactions</span>
@@ -47,6 +87,7 @@ const Layout = ({ children }) => {
           <Link
             to="/budget"
             style={isActive("/budget") ? styles.navItemActive : styles.navItem}
+            onClick={() => isMobile && setSidebarOpen(false)}
           >
             <span style={styles.navIcon}>📁</span>
             <span>Budgets</span>
@@ -70,7 +111,14 @@ const Layout = ({ children }) => {
       </div>
 
       {/* Main Content */}
-      <div style={styles.mainContent}>{children}</div>
+      <div
+        style={{
+          ...styles.mainContent,
+          ...(isMobile ? { marginLeft: 0 } : {}),
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 };
@@ -80,6 +128,29 @@ const styles = {
     display: "flex",
     minHeight: "100vh",
     backgroundColor: "#f5f7fa",
+  },
+  mobileMenuBtn: {
+    position: "fixed",
+    top: "1rem",
+    left: "1rem",
+    zIndex: 1001,
+    background: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
+    border: "none",
+    borderRadius: "8px",
+    padding: "0.75rem 1rem",
+    fontSize: "20px",
+    color: "white",
+    cursor: "pointer",
+    boxShadow: "0 4px 12px rgba(30, 60, 114, 0.25)",
+  },
+  overlay: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    zIndex: 999,
   },
   sidebar: {
     width: "260px",
@@ -93,6 +164,9 @@ const styles = {
     left: 0,
     top: 0,
     boxShadow: "2px 0 8px rgba(0, 0, 0, 0.03)",
+    zIndex: 1000,
+    transition: "transform 0.3s ease",
+    overflowY: "auto",
   },
   logoContainer: {
     display: "flex",

@@ -128,15 +128,15 @@ const Budget = () => {
 
 const styles = {
   container: {
-    padding: "2rem",
+    padding: "clamp(1rem, 3vw, 2rem)",
     maxWidth: "1400px",
     margin: "0 auto",
   },
   header: {
-    marginBottom: "2rem",
+    marginBottom: "1.5rem",
   },
   pageTitle: {
-    fontSize: "2rem",
+    fontSize: "clamp(1.5rem, 4vw, 2rem)",
     fontWeight: "700",
     background: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
     WebkitBackgroundClip: "text",
@@ -144,7 +144,7 @@ const styles = {
     marginBottom: "0.5rem",
   },
   pageSubtitle: {
-    fontSize: "0.95rem",
+    fontSize: "clamp(0.85rem, 2vw, 0.95rem)",
     color: "#64748b",
     margin: 0,
   },
@@ -189,7 +189,7 @@ const styles = {
   },
   selectorRow: {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr",
+    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
     gap: "1rem",
     maxWidth: "600px",
   },
